@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영어공부 스케줄 플래너</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>📅 영어공부 스케줄 플래너</h1>
+      <p class="subtitle">목표와 가능한 시간을 입력하면 나만의 주간 학습 스케줄을 만들어드려요.</p>
+    </header>
+
+    <section class="panel" id="setup-panel">
+      <h2>1. 학습 설정</h2>
+
+      <div class="field">
+        <label for="goal">학습 목표</label>
+        <select id="goal">
+          <option value="toeic">토익 (TOEIC)</option>
+          <option value="toefl">토플 (TOEFL)</option>
+          <option value="ielts">아이엘츠 (IELTS)</option>
+          <option value="conversation">일상 회화</option>
+          <option value="exam">수능/내신</option>
+          <option value="general">일반 영어 실력 향상</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>학습 가능 요일</label>
+        <div class="day-toggles" id="day-toggles">
+          <button type="button" class="day-toggle" data-day="0">월</button>
+          <button type="button" class="day-toggle" data-day="1">화</button>
+          <button type="button" class="day-toggle" data-day="2">수</button>
+          <button type="button" class="day-toggle" data-day="3">목</button>
+          <button type="button" class="day-toggle" data-day="4">금</button>
+          <button type="button" class="day-toggle" data-day="5">토</button>
+          <button type="button" class="day-toggle" data-day="6">일</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="minutes">하루 학습 가능 시간: <span id="minutes-value">60</span>분</label>
+        <input type="range" id="minutes" min="15" max="180" step="5" value="60">
+      </div>
+
+      <div class="field">
+        <label>학습 영역 (원하는 항목을 선택하세요)</label>
+        <div class="area-grid" id="area-grid">
+          <label class="area-check"><input type="checkbox" value="vocab" checked> <span>📖 단어</span></label>
+          <label class="area-check"><input type="checkbox" value="grammar" checked> <span>📝 문법</span></label>
+          <label class="area-check"><input type="checkbox" value="listening" checked> <span>🎧 리스닝</span></label>
+          <label class="area-check"><input type="checkbox" value="speaking"> <span>🗣️ 스피킹</span></label>
+          <label class="area-check"><input type="checkbox" value="reading" checked> <span>📰 리딩</span></label>
+          <label class="area-check"><input type="checkbox" value="writing"> <span>✍️ 라이팅</span></label>
+        </div>
+      </div>
+
+      <button type="button" id="generate-btn" class="primary-btn">스케줄 생성하기</button>
+    </section>
+
+    <section class="panel" id="schedule-panel" hidden>
+      <div class="schedule-header">
+        <h2>2. 이번 주 스케줄</h2>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <span id="progress-text">0% 완료</span>
+        </div>
+      </div>
+
+      <div class="schedule-grid" id="schedule-grid"></div>
+
+      <div class="schedule-actions">
+        <button type="button" id="regenerate-btn" class="secondary-btn">🔄 다시 생성</button>
+        <button type="button" id="reset-btn" class="secondary-btn">✅ 체크 초기화</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
