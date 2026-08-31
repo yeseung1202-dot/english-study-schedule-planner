@@ -230,11 +230,10 @@ select {
   align-items: flex-start;
   gap: 8px;
   padding: 8px 0;
-  border-top: 1px dashed var(--border);
   font-size: 0.87rem;
 }
 
-.task:first-of-type { border-top: none; }
+.task + .task { border-top: 1px dashed var(--border); }
 
 .task input[type="checkbox"] {
   margin-top: 3px;
